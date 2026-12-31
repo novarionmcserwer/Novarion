@@ -3,25 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Novarion.pl — Regulamin &amp; Dokumentacja</title>
+  <title>Novarion.pl — Centrum Regulaminów</title>
   <style>
     :root {
-      --bg: #07080d;
-      --bg-2: #0d0f18;
-      --surface: rgba(20, 23, 35, 0.72);
-      --surface-solid: #141724;
-      --surface-hover: rgba(30, 35, 53, 0.85);
+      --bg: #06070c;
+      --surface: rgba(18, 21, 33, 0.74);
+      --surface-2: rgba(27, 32, 49, 0.85);
       --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(139, 92, 246, 0.35);
       --text: #f3f4fa;
-      --muted: #98a0bc;
+      --muted: #9aa2bf;
       --violet: #8b5cf6;
-      --violet-2: #6366f1;
       --cyan: #22d3ee;
       --green: #34d399;
       --amber: #fbbf24;
       --red: #f87171;
-      --radius: 16px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -33,26 +28,24 @@
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.62;
       overflow-x: hidden;
       min-height: 100vh;
     }
 
-    /* Animated Ambient Background */
     .ambient {
       position: fixed;
       inset: 0;
-      z-index: -1;
-      overflow: hidden;
+      z-index: -2;
       pointer-events: none;
       background:
-        radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.18), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, 0.14), transparent 34%),
-        radial-gradient(circle at 50% 92%, rgba(99, 102, 241, 0.14), transparent 40%),
+        radial-gradient(circle at 15% 8%, rgba(139, 92, 246, 0.2), transparent 36%),
+        radial-gradient(circle at 86% 14%, rgba(34, 211, 238, 0.16), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.14), transparent 42%),
         var(--bg);
     }
 
-    .grid-overlay {
+    .grid-bg {
       position: fixed;
       inset: 0;
       z-index: -1;
@@ -60,27 +53,31 @@
       background-image:
         linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 44px 44px;
+      background-size: 46px 46px;
       mask-image: radial-gradient(circle at center, black 35%, transparent 90%);
     }
 
-    /* Topbar */
-    .topbar {
+    /* Top Header */
+    .header {
       position: sticky;
       top: 0;
       z-index: 60;
-      height: 68px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(7, 8, 13, 0.72);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
+      background: rgba(6, 7, 12, 0.78);
+      border-bottom: 1px solid var(--border);
     }
 
-    .topbar-inner {
-      max-width: 1280px;
-      height: 100%;
+    .header-inner {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 0 22px;
+      padding: 14px 20px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .header-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -95,7 +92,7 @@
       user-select: none;
     }
 
-    .logo-box {
+    .logo {
       width: 38px;
       height: 38px;
       border-radius: 12px;
@@ -105,36 +102,20 @@
       font-size: 16px;
       color: #fff;
       background: linear-gradient(135deg, var(--violet), var(--cyan));
-      box-shadow: 0 0 28px rgba(139, 92, 246, 0.45);
+      box-shadow: 0 0 26px rgba(139, 92, 246, 0.42);
     }
 
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-
-    .brand-name {
-      font-weight: 800;
-      font-size: 15.5px;
-      letter-spacing: 0.02em;
-    }
-
+    .brand-name { font-weight: 800; font-size: 16px; letter-spacing: 0.02em; }
     .brand-name span {
       background: linear-gradient(90deg, #c4b5fd, var(--cyan));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .brand-sub { font-size: 11px; color: var(--muted); }
 
     .search-wrap {
       position: relative;
-      width: min(440px, 100%);
       flex: 1;
       max-width: 440px;
     }
@@ -142,7 +123,7 @@
     .search-input {
       width: 100%;
       height: 40px;
-      padding: 0 64px 0 40px;
+      padding: 0 64px 0 38px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.04);
@@ -154,7 +135,7 @@
 
     .search-input:focus {
       border-color: rgba(34, 211, 238, 0.55);
-      background: rgba(20, 23, 35, 0.9);
+      background: rgba(18, 21, 33, 0.95);
       box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.14);
     }
 
@@ -164,7 +145,7 @@
       top: 50%;
       transform: translateY(-50%);
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13px;
       pointer-events: none;
     }
 
@@ -182,232 +163,117 @@
       pointer-events: none;
     }
 
-    .top-actions {
+    /* Pill Nav Bar (Original centered layout) */
+    .nav-strip {
       display: flex;
-      align-items: center;
-      gap: 10px;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
     }
+    .nav-strip::-webkit-scrollbar { display: none; }
 
-    .status-pill {
+    .nav-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-size: 12px;
-      color: #d8dee9;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
+      padding: 8px 14px;
       border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 10px var(--green);
-    }
-
-    .menu-btn {
-      display: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text);
-      font-size: 18px;
-      cursor: pointer;
-    }
-
-    /* Centered App Shell */
-    .shell {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 26px 22px 80px;
-      display: grid;
-      grid-template-columns: 268px minmax(0, 1fr);
-      gap: 28px;
-      align-items: start;
-    }
-
-    /* Sidebar */
-    .sidebar {
-      position: sticky;
-      top: 92px;
-      background: var(--surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px 12px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-    }
-
-    .nav-group { margin-bottom: 18px; }
-    .nav-group:last-of-type { margin-bottom: 12px; }
-
-    .nav-heading {
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #6b7394;
-      padding: 0 12px 8px;
-    }
-
-    .nav-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 12px;
-      margin-bottom: 3px;
-      border-radius: 11px;
-      border: 1px solid transparent;
-      background: transparent;
+      background: rgba(255, 255, 255, 0.03);
       color: var(--muted);
-      font-size: 13.5px;
-      font-weight: 500;
-      text-align: left;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
       cursor: pointer;
       transition: all 0.18s var(--ease);
     }
 
-    .nav-btn-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.05);
+    .nav-pill:hover {
       color: var(--text);
-      transform: translateX(3px);
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.16);
     }
 
-    .nav-btn.active {
-      background: linear-gradient(90deg, rgba(139, 92, 246, 0.22), rgba(34, 211, 238, 0.1));
-      border-color: rgba(139, 92, 246, 0.35);
+    .nav-pill.active {
       color: #fff;
-      font-weight: 650;
-      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.16);
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.3), rgba(34, 211, 238, 0.2));
+      border-color: rgba(139, 92, 246, 0.55);
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.22);
     }
 
-    .nav-count {
-      font-size: 10.5px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--muted);
-    }
-
-    .nav-btn.active .nav-count {
-      background: rgba(34, 211, 238, 0.18);
-      color: #a5f3fc;
-    }
-
-    .sidebar-card {
-      margin-top: 12px;
-      padding: 13px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(34, 211, 238, 0.08));
-      border: 1px solid rgba(139, 92, 246, 0.24);
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .sidebar-card strong {
-      display: block;
-      color: #fff;
-      font-size: 13px;
-      margin-bottom: 3px;
-    }
-
-    /* Main Content Column */
-    .content {
-      width: 100%;
-      max-width: 860px;
+    /* Centered Container */
+    .container {
+      max-width: 1060px;
       margin: 0 auto;
+      padding: 28px 20px 88px;
     }
 
-    /* Page Transition Animation */
     .page {
       display: none;
       opacity: 0;
-      transform: translateY(14px) scale(0.99);
+      transform: translateY(16px);
     }
 
     .page.active {
       display: block;
-      animation: pageIn 0.38s var(--ease) forwards;
+      animation: fadeSlide 0.38s var(--ease) forwards;
     }
 
-    @keyframes pageIn {
-      from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.99);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hero Banner inside each page */
+    /* Hero */
     .hero {
       position: relative;
       overflow: hidden;
+      padding: 32px 30px;
+      border-radius: 24px;
       background: var(--surface);
-      backdrop-filter: blur(18px);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px 30px;
-      margin-bottom: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+      backdrop-filter: blur(18px);
+      margin-bottom: 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36);
     }
 
     .hero::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 90% 10%, rgba(34, 211, 238, 0.14), transparent 42%),
-                  radial-gradient(circle at 10% 0%, rgba(139, 92, 246, 0.18), transparent 44%);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.24), transparent 55%),
+        radial-gradient(circle at 80% 100%, rgba(34, 211, 238, 0.14), transparent 45%);
       pointer-events: none;
     }
 
-    .hero-top {
-      position: relative;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
     .eyebrow {
+      position: relative;
       display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--cyan);
-      margin-bottom: 8px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      margin-bottom: 12px;
     }
 
     h1 {
+      position: relative;
       margin: 0;
-      font-size: clamp(26px, 3vw, 34px);
-      letter-spacing: -0.025em;
+      font-size: clamp(28px, 3.6vw, 40px);
+      letter-spacing: -0.028em;
       line-height: 1.15;
     }
 
-    .grad-text {
-      background: linear-gradient(90deg, #fff 0%, #c4b5fd 55%, #67e8f9 100%);
+    .grad {
+      background: linear-gradient(90deg, #ffffff 0%, #c4b5fd 52%, #67e8f9 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -415,17 +281,22 @@
 
     .hero p {
       position: relative;
-      margin: 10px 0 0;
+      margin: 12px auto 0;
       color: var(--muted);
-      font-size: 15px;
-      max-width: 68ch;
+      font-size: 15.2px;
+      max-width: 66ch;
     }
 
-    .copy-btn {
+    .hero-actions {
       position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
       padding: 8px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -437,197 +308,155 @@
       transition: all 0.18s var(--ease);
     }
 
-    .copy-btn:hover {
+    .btn-ghost:hover {
       border-color: rgba(34, 211, 238, 0.5);
       background: rgba(34, 211, 238, 0.1);
     }
 
-    /* Quick stats row */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 18px;
-      backdrop-filter: blur(14px);
-    }
-
-    .stat-val {
-      font-size: 20px;
-      font-weight: 800;
-      background: linear-gradient(90deg, #fff, #a5f3fc);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .stat-label {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* Section Headings */
+    /* Section Titles */
     h2 {
-      margin: 28px 0 12px;
-      font-size: 18px;
-      letter-spacing: -0.01em;
+      margin: 34px 0 14px;
+      font-size: 19px;
+      letter-spacing: -0.015em;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     h2::after {
       content: "";
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, rgba(139, 92, 246, 0.4), transparent);
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.45), transparent);
     }
 
     /* Callouts */
     .callout {
       display: flex;
-      gap: 13px;
+      gap: 12px;
       padding: 15px 18px;
-      border-radius: 14px;
+      border-radius: 15px;
       border: 1px solid rgba(34, 211, 238, 0.25);
       background: rgba(34, 211, 238, 0.08);
       margin: 12px 0;
       font-size: 14px;
-      color: #e2e8f0;
+    }
+    .callout.ok { border-color: rgba(52, 211, 153, 0.32); background: rgba(16, 185, 129, 0.1); }
+    .callout.warn { border-color: rgba(251, 191, 36, 0.34); background: rgba(245, 158, 11, 0.1); }
+    .callout.err { border-color: rgba(248, 113, 113, 0.34); background: rgba(239, 68, 68, 0.1); }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
 
-    .callout.ok {
-      border-color: rgba(52, 211, 153, 0.3);
-      background: rgba(16, 185, 129, 0.1);
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
     }
 
-    .callout.warn {
-      border-color: rgba(251, 191, 36, 0.3);
-      background: rgba(245, 158, 11, 0.1);
+    .info-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      backdrop-filter: blur(14px);
+      transition: all 0.2s var(--ease);
     }
 
-    .callout.err {
-      border-color: rgba(248, 113, 113, 0.32);
-      background: rgba(239, 68, 68, 0.1);
+    .info-tile:hover {
+      background: var(--surface-2);
+      border-color: rgba(139, 92, 246, 0.38);
+      transform: translateY(-2px);
     }
 
-    .callout-icon { font-size: 18px; line-height: 1.3; flex-shrink: 0; }
+    .info-tile strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+      color: #fff;
+    }
 
-    /* Rule Cards */
-    .cards-stack {
+    .info-tile p {
+      margin: 0;
+      font-size: 13.4px;
+      color: var(--muted);
+    }
+
+    .mode-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .mode-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      color: #ddd6fe;
+    }
+
+    .risk-line {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    /* Stack rows for punishments & rules */
+    .stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
-    .rule-card {
+    .row-card {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      padding: 14px 18px;
+      padding: 13px 18px;
       border-radius: 14px;
       background: var(--surface);
       border: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-      transition: all 0.2s var(--ease);
+      transition: all 0.18s var(--ease);
     }
 
-    .rule-card:hover {
-      background: var(--surface-hover);
-      border-color: rgba(139, 92, 246, 0.32);
-      transform: translateY(-2px);
+    .row-card:hover {
+      background: var(--surface-2);
+      border-color: rgba(34, 211, 238, 0.32);
+      transform: translateX(3px);
     }
 
-    .rule-card-main strong {
-      display: block;
-      font-size: 14.5px;
-      color: #fff;
-      margin-bottom: 2px;
-    }
+    .row-card strong { display: block; font-size: 14.3px; color: #fff; }
+    .row-card span { font-size: 13px; color: var(--muted); }
 
-    .rule-card-main span {
-      font-size: 13.2px;
-      color: var(--muted);
-    }
-
-    /* Numbered cards (Mods) */
-    .num-card {
-      display: grid;
-      grid-template-columns: 52px 1fr;
-      border-radius: 15px;
-      overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      transition: all 0.2s var(--ease);
-    }
-
-    .num-card:hover {
-      border-color: rgba(34, 211, 238, 0.36);
-      transform: translateY(-2px);
-    }
-
-    .num-idx {
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 16px;
-      background: linear-gradient(180deg, rgba(139, 92, 246, 0.22), rgba(34, 211, 238, 0.12));
-      border-right: 1px solid var(--border);
-      color: #e9d5ff;
-    }
-
-    .num-body { padding: 14px 18px; }
-    .num-body strong { display: block; font-size: 15px; margin-bottom: 3px; }
-    .num-body p { margin: 0; font-size: 13.5px; color: var(--muted); }
-
-    /* Tags / Badges */
     .badge {
       flex-shrink: 0;
       font-size: 12px;
       font-weight: 700;
       padding: 5px 11px;
       border-radius: 999px;
-      border: 1px solid rgba(139, 92, 246, 0.38);
+      white-space: nowrap;
+      border: 1px solid rgba(139, 92, 246, 0.4);
       background: rgba(139, 92, 246, 0.15);
       color: #ddd6fe;
-      white-space: nowrap;
     }
+    .badge.cyan { border-color: rgba(34, 211, 238, 0.4); background: rgba(34, 211, 238, 0.14); color: #a5f3fc; }
+    .badge.amber { border-color: rgba(251, 191, 36, 0.4); background: rgba(245, 158, 11, 0.14); color: #fde68a; }
+    .badge.red { border-color: rgba(248, 113, 113, 0.42); background: rgba(239, 68, 68, 0.16); color: #fecaca; }
+    .badge.green { border-color: rgba(52, 211, 153, 0.4); background: rgba(16, 185, 129, 0.14); color: #a7f3d0; }
 
-    .badge.cyan {
-      border-color: rgba(34, 211, 238, 0.38);
-      background: rgba(34, 211, 238, 0.14);
-      color: #a5f3fc;
-    }
-
-    .badge.amber {
-      border-color: rgba(251, 191, 36, 0.38);
-      background: rgba(245, 158, 11, 0.14);
-      color: #fde68a;
-    }
-
-    .badge.red {
-      border-color: rgba(248, 113, 113, 0.4);
-      background: rgba(239, 68, 68, 0.16);
-      color: #fecaca;
-    }
-
-    .badge.green {
-      border-color: rgba(52, 211, 153, 0.38);
-      background: rgba(16, 185, 129, 0.14);
-      color: #a7f3d0;
-    }
-
-    /* Footer Navigation */
-    .page-footer {
-      margin-top: 28px;
+    /* Footer */
+    .pager {
+      margin-top: 32px;
       padding-top: 18px;
       border-top: 1px solid var(--border);
       display: flex;
@@ -636,781 +465,432 @@
       flex-wrap: wrap;
     }
 
-    .pager-btn {
-      padding: 11px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s var(--ease);
-    }
-
-    .pager-btn:hover {
-      border-color: rgba(34, 211, 238, 0.45);
-      background: var(--surface-hover);
-    }
-
-    .empty-state {
+    .empty {
       display: none;
       text-align: center;
-      padding: 44px 20px;
+      padding: 40px 20px;
       border-radius: 18px;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
     }
 
-    /* Responsive */
-    @media (max-width: 960px) {
-      .shell {
-        grid-template-columns: 1fr;
-        padding-top: 18px;
-      }
-
-      .menu-btn { display: inline-grid; place-items: center; }
-      .status-pill, .kbd { display: none; }
-
-      .sidebar {
-        display: none;
-        position: fixed;
-        top: 76px;
-        left: 14px;
-        right: 14px;
-        max-width: 320px;
-        z-index: 80;
-        max-height: calc(100vh - 96px);
-        overflow-y: auto;
-      }
-
-      .sidebar.open {
-        display: block;
-        animation: pageIn 0.25s var(--ease) forwards;
-      }
-
-      .stats-grid { grid-template-columns: 1fr; }
-      .rule-card { flex-direction: column; align-items: flex-start; }
-      .hero { padding: 22px 20px; }
+    @media (max-width: 820px) {
+      .header-top { flex-wrap: wrap; }
+      .search-wrap { order: 3; max-width: 100%; width: 100%; }
+      .kbd { display: none; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .row-card { flex-direction: column; align-items: flex-start; }
+      .hero { padding: 24px 18px; }
     }
   </style>
 </head>
 <body>
   <div class="ambient"></div>
-  <div class="grid-overlay"></div>
+  <div class="grid-bg"></div>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand" id="brandHome">
-        <div class="logo-box">N</div>
-        <div class="brand-text">
-          <div class="brand-name">NOVARION<span>.PL</span></div>
-          <div class="brand-sub">Centrum Regulaminów</div>
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand" id="goHome">
+          <div class="logo">N</div>
+          <div>
+            <div class="brand-name">NOVARION<span>.PL</span></div>
+            <div class="brand-sub">Oficjalne Centrum Regulaminów</div>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" class="search-input" type="search" placeholder="Szukaj modyfikacji, kary, zasady..." />
+          <span class="kbd">Ctrl K</span>
         </div>
       </div>
 
-      <div class="search-wrap">
-        <span class="search-icon">🔍</span>
-        <input id="searchInput" class="search-input" type="search" placeholder="Szukaj zasady, kary, słowa kluczowego..." />
-        <span class="kbd">Ctrl K</span>
-      </div>
-
-      <div class="top-actions">
-        <div class="status-pill"><span class="dot"></span> Aktualna wersja: 2026</div>
-        <button id="menuBtn" class="menu-btn" aria-label="Menu">☰</button>
-      </div>
+      <nav class="nav-strip" aria-label="Nawigacja">
+        <button class="nav-pill active" data-page="ogolne">🛡️ Zasady Ogólne</button>
+        <button class="nav-pill" data-page="mc">🎮 Minecraft</button>
+        <button class="nav-pill" data-page="dc">💬 Discord</button>
+        <button class="nav-pill" data-page="mods">🚫 Zakazane Modyfikacje</button>
+        <button class="nav-pill" data-page="kary-mc">⚔️ Taryfikator MC</button>
+        <button class="nav-pill" data-page="kary-dc">🔨 Taryfikator Discord</button>
+        <button class="nav-pill" data-page="backup">📦 Backup &amp; Odwołania</button>
+        <button class="nav-pill" data-page="team">🎬 Rekrutacja &amp; Media</button>
+      </nav>
     </div>
   </header>
 
-  <div class="shell">
-    <aside id="sidebar" class="sidebar">
-      <div class="nav-group">
-        <div class="nav-heading">Regulaminy</div>
-        <button class="nav-btn active" data-page="ogolne">
-          <span class="nav-btn-left">🛡️ Zasady Ogólne</span>
-        </button>
-        <button class="nav-btn" data-page="mc">
-          <span class="nav-btn-left">🎮 Regulamin Minecraft</span>
-          <span class="nav-count">3 sekcje</span>
-        </button>
-        <button class="nav-btn" data-page="dc">
-          <span class="nav-btn-left">💬 Regulamin Discord</span>
-          <span class="nav-count">3 sekcje</span>
-        </button>
-        <button class="nav-btn" data-page="backup">
-          <span class="nav-btn-left">📦 Zasady Backup</span>
-        </button>
+  <main class="container">
+    <div id="emptyState" class="empty">Brak wyników. Spróbuj wyszukać np. <strong>AutoTotem</strong>, <strong>Baritone</strong>, <strong>reklama</strong> lub <strong>timeout</strong>.</div>
+
+    <!-- ZASADY OGÓLNE -->
+    <section id="page-ogolne" class="page active">
+      <div class="hero">
+        <div class="eyebrow">Dokumentacja sieci</div>
+        <h1><span class="grad">Zasady Ogólne Novarion.pl</span></h1>
+        <p>Poniższe zasady dotyczą wszystkich platform należących do sieci Novarion.pl — w tym serwerów Minecraft oraz serwera Discord.</p>
+        <div class="hero-actions">
+          <button class="btn-ghost" data-copy>🔗 Kopiuj link</button>
+          <button class="btn-ghost" data-go="mods">Zobacz zakazane mody →</button>
+        </div>
       </div>
 
-      <div class="nav-group">
-        <div class="nav-heading">Taryfikatory</div>
-        <button class="nav-btn" data-page="kary-mc">
-          <span class="nav-btn-left">⚔️ Taryfikator — Minecraft</span>
-          <span class="nav-count">14 kar</span>
-        </button>
-        <button class="nav-btn" data-page="kary-dc">
-          <span class="nav-btn-left">🔨 Taryfikator — Discord</span>
-          <span class="nav-count">12 kar</span>
-        </button>
+      <div class="callout ok"><span>✅</span><div><strong>Akceptacja zasad:</strong> Łącząc się z serwerem Minecraft lub korzystając z naszego Discorda, automatycznie akceptujesz wszystkie regulaminy i taryfikatory.</div></div>
+      <div class="callout warn"><span>⚠️</span><div><strong>Aktualizacje:</strong> Zasady mogą być aktualizowane w dowolnym momencie. Obowiązkiem gracza jest śledzenie ogłoszeń na kanale <strong>#informacje</strong>.</div></div>
+      <div class="callout err"><span>🚫</span><div><strong>Nieznajomość regulaminu nie zwalnia z odpowiedzialności.</strong> Wykorzystywanie luk w zasadach nie chroni przed nałożeniem kary.</div></div>
+
+      <h2>Najważniejsze informacje</h2>
+      <div class="grid-3">
+        <div class="info-tile">
+          <strong>Zgłoszenia i tickety</strong>
+          <p>Naruszenia regulaminu, bugi oraz odwołania zgłaszaj wyłącznie przez system ticketów na Discordzie.</p>
+        </div>
+        <div class="info-tile">
+          <strong>Autentyczność dowodów</strong>
+          <p>Dowody nie mogą być edytowane ani montowane. Wyjątkiem jest przycięcie długości nagrania do samego zdarzenia.</p>
+        </div>
+        <div class="info-tile">
+          <strong>Zakres kar</strong>
+          <p>Każda poważna kara może zostać rozszerzona na adres IP lub wszystkie powiązane konta użytkownika.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINECRAFT -->
+    <section id="page-mc" class="page">
+      <div class="hero">
+        <div class="eyebrow">Regulamin</div>
+        <h1><span class="grad">Regulamin Minecraft</span></h1>
+        <p>Obowiązujące zasady rozgrywki na wszystkich trybach sieci Novarion.pl.</p>
+        <div class="hero-actions"><button class="btn-ghost" data-copy>🔗 Kopiuj link</button></div>
       </div>
 
-      <div class="nav-group">
-        <div class="nav-heading">Dodatkowe</div>
-        <button class="nav-btn" data-page="mods">
-          <span class="nav-btn-left">🚫 Zakazane Modyfikacje</span>
-        </button>
-        <button class="nav-btn" data-page="team">
-          <span class="nav-btn-left">🎬 Rekrutacja &amp; Media</span>
-        </button>
-        <button class="nav-btn" data-page="odwolania">
-          <span class="nav-btn-left">⚖️ Odwołania i Dowody</span>
-        </button>
+      <div class="stack">
+        <div class="row-card"><div><strong>1. Uczciwa rozgrywka</strong><span>Zakaz używania cheatów, makr, autoclickerów, skryptów oraz modyfikacji dających nieuczciwą przewagę.</span></div><span class="badge red">Ban</span></div>
+        <div class="row-card"><div><strong>2. Sprawdzanie (SS)</strong><span>Wyjście z gry, usuwanie plików lub celowe utrudnianie kontroli jest traktowane jak przyznanie się.</span></div><span class="badge red">Ban 30d</span></div>
+        <div class="row-card"><div><strong>3. Błędy i duplikacje</strong><span>Zakaz wykorzystywania bugów, duplikacji przedmiotów oraz obchodzenia systemów anty-AFK.</span></div><span class="badge amber">Ban + cofka</span></div>
+        <div class="row-card"><div><strong>4. Multikonta i ustawki</strong><span>Zakaz nabijania statystyk, rankingów, killi oraz nagród przy użyciu dodatkowych kont.</span></div><span class="badge amber">Reset + Ban</span></div>
+        <div class="row-card"><div><strong>5. Handel poza serwerem (RMT)</strong><span>Zakaz sprzedaży i wymiany przedmiotów, walut lub kont za realne pieniądze poza oficjalnym sklepem.</span></div><span class="badge red">Perm / IP</span></div>
+        <div class="row-card"><div><strong>6. Nicki, gildie i budowle</strong><span>Zakaz niestosownych, wulgarnych oraz ekstremistycznych nicków, nazw gildii/działek i budowli.</span></div><span class="badge">Zmiana / Ban</span></div>
+        <div class="row-card"><div><strong>7. Reklama</strong><span>Zakaz promowania innych serwerów, sklepów oraz linków na chacie, /msg, tabliczkach i w nazwach przedmiotów.</span></div><span class="badge red">Ban 30d</span></div>
+      </div>
+    </section>
+
+    <!-- DISCORD -->
+    <section id="page-dc" class="page">
+      <div class="hero">
+        <div class="eyebrow">Regulamin</div>
+        <h1><span class="grad">Regulamin Discord</span></h1>
+        <p>Zasady porządkowe obowiązujące na kanałach tekstowych, głosowych, w ticketach oraz w wiadomościach do administracji.</p>
+        <div class="hero-actions"><button class="btn-ghost" data-copy>🔗 Kopiuj link</button></div>
       </div>
 
-      <div class="sidebar-card">
-        <strong>Masz pytanie lub zgłoszenie?</strong>
-        Otwórz ticket na Discordzie Novarion.pl — ekipa odpowie możliwie szybko.
+      <div class="stack">
+        <div class="row-card"><div><strong>1. Szacunek i kultura</strong><span>Zakaz nękania, mowy nienawiści, groźb, wyzywania oraz celowego prowokowania kłótni.</span></div><span class="badge amber">Timeout / Ban</span></div>
+        <div class="row-card"><div><strong>2. Treści zakazane</strong><span>Zakaz wysyłania NSFW, gore, drastycznych grafik oraz jakichkolwiek treści nielegalnych.</span></div><span class="badge red">Perm Ban</span></div>
+        <div class="row-card"><div><strong>3. Kanały i tickety</strong><span>Korzystaj z kanałów zgodnie z ich przeznaczeniem; nie zakładaj pustych lub żartobliwych ticketów.</span></div><span class="badge cyan">Warn / Timeout</span></div>
+        <div class="row-card"><div><strong>4. Kanały głosowe (VC)</strong><span>Zakaz soundboardowego spamu, przesterów, krzyków i nagrywania rozmów bez zgody uczestników.</span></div><span class="badge">Voice Mute</span></div>
+        <div class="row-card"><div><strong>5. Scam, phishing i linki</strong><span>Zakaz wysyłania token grabberów, podejrzanych skracaczy i ofert „darmowego Nitro”.</span></div><span class="badge red">Perm Ban</span></div>
+        <div class="row-card"><div><strong>6. Reklama na PV i kanałach</strong><span>Zakaz rozsyłania zaproszeń do innych serwerów w wiadomościach prywatnych i na kanałach.</span></div><span class="badge red">Ban</span></div>
+        <div class="row-card"><div><strong>7. Prywatność i doxxing</strong><span>Udostępnianie cudzych danych osobowych, zdjęć lub adresów kończy się natychmiastowym banem.</span></div><span class="badge red">Perm Ban</span></div>
       </div>
-    </aside>
+    </section>
 
-    <main class="content">
-      <div id="emptyState" class="empty-state">
-        Brak wyników dla podanego hasła. Spróbuj wpisać np. <strong>cheaty</strong>, <strong>spam</strong>, <strong>reklama</strong>, <strong>mute</strong> albo <strong>backup</strong>.
+    <!-- ZAKAZANE MODYFIKACJE -->
+    <section id="page-mods" class="page">
+      <div class="hero">
+        <div class="eyebrow">Informacje dodatkowe</div>
+        <h1><span class="grad">Zakazane Modyfikacje</span></h1>
+        <p>Na naszym serwerze obowiązuje zakaz korzystania z wszelkich modyfikacji, które dają nieuczciwą przewagę.</p>
+        <div class="hero-actions"><button class="btn-ghost" data-copy>🔗 Kopiuj link</button></div>
       </div>
 
-      <!-- ZASADY OGÓLNE -->
-      <section id="page-ogolne" class="page active">
-        <div class="hero">
-          <div class="hero-top">
-            <div>
-              <div class="eyebrow">Dokumentacja sieci</div>
-              <h1><span class="grad-text">Zasady Ogólne Novarion.pl</span></h1>
-            </div>
-            <button class="copy-btn" data-copy>🔗 Kopiuj link</button>
-          </div>
-          <p>Centralny zbiór zasad obowiązujący wszystkich graczy, użytkowników Discorda oraz twórców współpracujących z siecią <strong>Novarion.pl</strong>.</p>
-        </div>
+      <div class="callout err"><span>⛔</span><div><strong>Każdy mod, który daje nieuczciwą przewagę — nawet niewymieniony poniżej — również jest zakazany.</strong></div></div>
 
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-val">100%</div>
-            <div class="stat-label">Fair play na każdym trybie</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-val">24h</div>
-            <div class="stat-label">Czas na zgłoszenie backupu</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-val">7 dni</div>
-            <div class="stat-label">Termin na odwołanie od kary</div>
-          </div>
-        </div>
+      <h2>1. Rodzaje zakazanych modyfikacji</h2>
+      <div class="grid-2">
+        <div class="info-tile"><strong>Visualsy</strong><p>Ujawniają dodatkowe informacje, które normalnie są ukryte.</p></div>
+        <div class="info-tile"><strong>Movement</strong><p>Umożliwiają nienaturalne poruszanie się (szybsze bieganie, latanie, unikanie ataków, przechodzenie przez ściany).</p></div>
+        <div class="info-tile"><strong>Combats’y</strong><p>Dają przewagę w walce PvP (np. automatyczne ataki, idealne krytyki, zwiększony zasięg).</p></div>
+        <div class="info-tile"><strong>Exploity</strong><p>Pozwalają na nadużywanie błędów gry i podglądanie miejsc niedostępnych w normalny sposób.</p></div>
+        <div class="info-tile"><strong>Minimapy z graczami</strong><p>Pokazują lokalizację innych osób, również ukrytych (np. na niewidce, w podziemiach).</p></div>
+        <div class="info-tile"><strong>Automatyzacje</strong><p>Wszelkie mody wykonujące akcje za gracza (np. AutoTotem), które zaburzają balans rozgrywki.</p></div>
+        <div class="info-tile" style="grid-column: 1 / -1;"><strong>Modyfikacje ujawniające ukrytych graczy</strong><p>Wszelkie formy „wallhacków”, czyli widzenie graczy przez ściany, na niewidce, bądź z nienaturalnie dużej odległości (np. serca przez ścianę, nicki, hitboxy).</p></div>
+      </div>
 
-        <div class="callout ok">
-          <div class="callout-icon">✅</div>
-          <div><strong>Akceptacja regulaminu:</strong> Łącząc się z serwerem Minecraft lub dołączając na nasz serwer Discord, automatycznie akceptujesz wszystkie regulaminy i taryfikatory.</div>
+      <h2>2. Lista zakazanych modyfikacji</h2>
+      <div class="grid-2">
+        <div class="info-tile"><strong>AutoTotem</strong><p>Automatycznie zakłada totem w drugą rękę, ratując gracza bez reakcji.</p></div>
+        <div class="info-tile"><strong>ElytraSwapper</strong><p>Automatyczna zmiana elytry na klatę.</p></div>
+        <div class="info-tile"><strong>Inventory Move (InvMove/InvWalk)</strong><p>Umożliwia poruszanie się podczas otwartego ekwipunku.</p></div>
+        <div class="info-tile"><strong>FreeCam</strong><p>Pozwala latać przez ściany i podglądać podziemia.</p></div>
+        <div class="info-tile"><strong>ChestESP</strong><p>Pokazuje lokalizację skrzynek i spawnerów.</p></div>
+        <div class="info-tile"><strong>Xray (wszystkie wersje, również w txt)</strong><p>Usuwa bloki, ujawniając rudy i struktury.</p></div>
+        <div class="info-tile"><strong>Soup API / Soup Visual / PvP Visual</strong><p>Daje dodatkowe informacje, np. trajektorie pereł.</p></div>
+        <div class="info-tile"><strong>Xaero’s Minimap / VoxelMap</strong><p>Pokazują graczy i struktury, dając przewagę eksploracyjną.</p></div>
+        <div class="info-tile"><strong>Omniscience</strong><p>Ujawnia graczy na niewidce.</p></div>
+        <div class="info-tile"><strong>Better Name Visibility</strong><p>Umożliwia widzenie nicków przez ściany lub ich wyraźniejsze śledzenie.</p></div>
+        <div class="info-tile"><strong>Trajectory Estimation</strong><p>Pokazuje trajektorie pereł i strzał.</p></div>
+        <div class="info-tile"><strong>NameProtect</strong><p>Ukrywa nick gracza, co uniemożliwia moderowanie.</p></div>
+        <div class="info-tile"><strong>AutoFish</strong><p>Automatycznie łowi ryby bez udziału użytkownika.</p></div>
+        <div class="info-tile"><strong>Cut Through</strong><p>Pozwala na interakcję z hitboxem przez trawę.</p></div>
+        <div class="info-tile"><strong>Projectile Trajectory Preview</strong><p>Pokazuje trajektorię wszelkiego rodzaju pocisków przed ich wystrzeleniem.</p></div>
+        <div class="info-tile">
+          <strong>PlayerAutoma</strong>
+          <p>Umożliwia automatyzację wykonywania ruchów. Zakazany na następujących trybach:</p>
+          <div class="mode-tags">
+            <span class="mode-chip">ChestPvP</span>
+            <span class="mode-chip">EarthSMP</span>
+            <span class="mode-chip">SkyGen</span>
+            <span class="mode-chip">KitPvP</span>
+          </div>
         </div>
-        <div class="callout warn">
-          <div class="callout-icon">⚠️</div>
-          <div><strong>Aktualizacje:</strong> Administracja zastrzega sobie prawo do aktualizacji treści dokumentacji w dowolnym momencie. Zmiany ogłaszane są na kanale <strong>#informacje</strong>.</div>
-        </div>
-        <div class="callout err">
-          <div class="callout-icon">🚫</div>
-          <div><strong>Nieznajomość zasad nie zwalnia z odpowiedzialności.</strong> Wykorzystywanie luk w regulaminie lub próby obchodzenia nałożonych kar skutkują surowszą sankcją.</div>
-        </div>
+        <div class="info-tile"><strong>Baritone</strong><p>Automatycznie kopie poszczególne bloki.</p></div>
+        <div class="info-tile"><strong>Better PvP</strong><p>Posiada wbudowaną minimapę.</p></div>
+        <div class="info-tile"><strong>PhantomVisual</strong><p>Daje dodatkowe informacje, np. trajektorie pereł.</p></div>
+        <div class="info-tile"><strong>Enough Visuals</strong><p>Posiada moduły z cheatów.</p></div>
+        <div class="info-tile"><strong>BK-Client</strong><p>Posiada moduły z cheatów.</p></div>
+        <div class="info-tile"><strong>Better Locator</strong><p>Pokazuje graczy w pobliżu.</p></div>
+      </div>
 
-        <h2>Postanowienia końcowe</h2>
-        <div class="cards-stack">
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Decyzje administracji</strong>
-              <span>W sytuacjach nieopisanych wprost w regulaminie decyzję podejmuje administracja wyższego szczebla.</span>
-            </div>
-            <span class="badge cyan">Zasada</span>
-          </div>
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Rozszerzenie kary na IP / sieć</strong>
-              <span>Przy poważnych lub powtarzających się przewinieniach blokada może zostać rozszerzona na adres IP lub wszystkie konta.</span>
-            </div>
-            <span class="badge red">Ważne</span>
-          </div>
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Brak obowiązku ujawniania logów</strong>
-              <span>Administracja nie musi udostępniać wewnętrznych logów ani szczegółów działania systemów antycheat.</span>
-            </div>
-            <span class="badge">Bezpieczeństwo</span>
-          </div>
-        </div>
+      <h2>3. Modyfikacje wykrywane przez AntyCheata (bez bana na sprawdzaniu)</h2>
+      <div class="callout warn"><span>⚠️</span><div>Za poniższe modyfikacje nie dostaniesz bana w trakcie sprawdzania, jednak ich używanie odbywa się na własną odpowiedzialność.</div></div>
+      <div class="grid-2">
+        <div class="info-tile"><strong>Litematica (moduł automatycznego budowania)</strong><p>Pozwala kopiować struktury, co psuje balans budowania.</p><div class="risk-line">⚠ Ryzykujesz banem od AntyCheata!</div></div>
+        <div class="info-tile"><strong>Accurate Block Placement</strong><p>Przyspiesza stawianie bloków.</p><div class="risk-line">⚠ Ryzykujesz banem od AntyCheata!</div></div>
+        <div class="info-tile"><strong>Low Durability Switcher</strong><p>Automatycznie zmienia narzędzie w przypadku zużycia.</p><div class="risk-line">⚠ Ryzykujesz banem od AntyCheata!</div></div>
+        <div class="info-tile"><strong>Tweakeroo</strong><p>Posiada wiele modułów wykrywanych jako cheaty.</p><div class="risk-line">⚠ Ryzykujesz banem od AntyCheata!</div></div>
+      </div>
+    </section>
 
-        <div class="page-footer">
-          <div></div>
-          <button class="pager-btn" data-go="mc">Dalej: Regulamin Minecraft →</button>
-        </div>
-      </section>
+    <!-- TARYFIKATOR MINECRAFT -->
+    <section id="page-kary-mc" class="page">
+      <div class="hero">
+        <div class="eyebrow">Taryfikator</div>
+        <h1><span class="grad">Taryfikator Kar — Minecraft</span></h1>
+        <p>Każda kara może zostać rozszerzona na adres IP lub zaostrzona w przypadku recydywy.</p>
+        <div class="hero-actions"><button class="btn-ghost" data-copy>🔗 Kopiuj link</button></div>
+      </div>
 
-      <!-- MINECRAFT -->
-      <section id="page-mc" class="page">
-        <div class="hero">
-          <div class="hero-top">
-            <div>
-              <div class="eyebrow">Regulaminy</div>
-              <h1><span class="grad-text">Regulamin Minecraft</span></h1>
-            </div>
-            <button class="copy-btn" data-copy>🔗 Kopiuj link</button>
-          </div>
-          <p>Obowiązujące zasady rozgrywki na wszystkich serwerach i trybach sieci Novarion.pl.</p>
-        </div>
+      <h2>Chat i komunikacja</h2>
+      <div class="stack">
+        <div class="row-card"><div><strong>Zaśmiecanie chatu (spam, flood, nadmierny caps lock)</strong><span>Powtarzające się lub nieczytelne wiadomości</span></div><span class="badge">Mute 15m–30m</span></div>
+        <div class="row-card"><div><strong>Celowe wywoływanie spamu</strong><span>Np. „kto chce darmowe itemy niech napisze 1”</span></div><span class="badge">Mute 30m</span></div>
+        <div class="row-card"><div><strong>Spam na /helpop</strong><span>Nieuzasadnione lub powtarzające się zgłoszenia</span></div><span class="badge">Kick / Ban 5m–1h</span></div>
+        <div class="row-card"><div><strong>Fake msg</strong><span>Podszywanie się pod wiadomości systemowe lub innych graczy</span></div><span class="badge">Mute 15m</span></div>
+        <div class="row-card"><div><strong>Brak kultury / wulgaryzmy</strong><span>Przekleństwa i toksyczne odzywki</span></div><span class="badge amber">Mute 30m–1h</span></div>
+        <div class="row-card"><div><strong>Obraza graczy</strong><span>Wyzywanie innych członków serwera</span></div><span class="badge amber">Mute 30m–1h</span></div>
+        <div class="row-card"><div><strong>Prowokacja / kłótnie na chacie</strong><span>Celowe eskalowanie konfliktów</span></div><span class="badge">Mute 20m–1h</span></div>
+        <div class="row-card"><div><strong>Obraza serwera i administracji</strong><span>Atakowanie projektu lub członków ekipy</span></div><span class="badge red">Mute 30m–3d</span></div>
+        <div class="row-card"><div><strong>Nękanie innych użytkowników</strong><span>Ciągłe prześladowanie i uprzykrzanie gry</span></div><span class="badge red">Ban 7d</span></div>
+      </div>
 
-        <h2>1. Fair play i sprawdzanie</h2>
-        <div class="cards-stack">
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Zakaz cheatów, makr i wspomagaczy</strong>
-              <span>Nie wolno używać klientów, modów, skryptów ani autoclickerów dających nieuczciwą przewagę.</span>
-            </div>
-            <span class="badge red">Ban</span>
-          </div>
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Kontrola gracza (SS)</strong>
-              <span>Wylogowanie, usuwanie plików lub celowe utrudnianie sprawdzania jest traktowane jak przyznanie się do cheatów.</span>
-            </div>
-            <span class="badge red">Ban 30d</span>
-          </div>
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Bug abusing i duplikacje</strong>
-              <span>Wykorzystywanie błędów serwera lub gry zamiast zgłoszenia ich w tickecie jest surowo zabronione.</span>
-            </div>
-            <span class="badge amber">Ban + cofka</span>
-          </div>
-        </div>
+      <h2>Cheaty, błędy i sprawdzanie</h2>
+      <div class="stack">
+        <div class="row-card"><div><strong>Korzystanie z cheatów, skryptów i niedozwolonych modyfikacji</strong><span>Wykrycie na sprawdzaniu lub nagranie</span></div><span class="badge red">Ban 7d–30d</span></div>
+        <div class="row-card"><div><strong>Brak współpracy / wyjście podczas sprawdzania (SS)</strong><span>Utrudnianie kontroli lub usuwanie plików</span></div><span class="badge red">Ban 30d</span></div>
+        <div class="row-card"><div><strong>Współpraca z cheaterem</strong><span>Świadome granie w teamie z osobą na cheatach</span></div><span class="badge amber">Ban 3d–7d</span></div>
+        <div class="row-card"><div><strong>Wykorzystywanie błędów gry / serwera</strong><span>Bug abusing, kopiowanie przedmiotów</span></div><span class="badge red">Ban 1d–7d</span></div>
+        <div class="row-card"><div><strong>Używanie kosmetyków podczas PvP dla własnej korzyści</strong><span>Nadużywanie efektów wizualnych w walce</span></div><span class="badge amber">Ban 1d–3d</span></div>
+        <div class="row-card"><div><strong>Omijanie systemu anty-AFK</strong><span>Skrypty, maszyny lub obciążanie klawiszy</span></div><span class="badge">Kick / Ban 1d</span></div>
+      </div>
 
-        <h2>2. Ekonomia, konta i handel</h2>
-        <div class="cards-stack">
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Handel poza serwerem</strong>
-              <span>Zakaz sprzedaży lub wymiany przedmiotów, waluty i kont za prawdziwe pieniądze poza oficjalnym sklepem.</span>
-            </div>
-            <span class="badge red">Perm / IP</span>
-          </div>
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Nabijanie statystyk na multikontach</strong>
-              <span>Farmienie rankingów, killi lub nagród przy użyciu dodatkowych kont jest zabronione.</span>
-            </div>
-            <span class="badge amber">Reset + Ban</span>
-          </div>
-        </div>
+      <h2>Konta, ekonomia i nazwy</h2>
+      <div class="stack">
+        <div class="row-card"><div><strong>Nabijanie statystyk na multikontach</strong><span>Ustawki killi i sztuczne rankingi</span></div><span class="badge amber">Ban 7d + reset</span></div>
+        <div class="row-card"><div><strong>Omijanie bana (multikonto)</strong><span>Wchodzenie na serwer z innego konta podczas kary</span></div><span class="badge red">Ban 30d / IP</span></div>
+        <div class="row-card"><div><strong>Podszywanie się pod administrację, YT lub sprzedawców</strong><span>Fałszywe nicki, rangi lub ogłoszenia</span></div><span class="badge amber">Ban 3d</span></div>
+        <div class="row-card"><div><strong>Zakładanie klanów / gildii / działek o wulgarnej nazwie</strong><span>Niestosowne lub obraźliwe nazwy</span></div><span class="badge">Warn / Ban 1d + usunięcie</span></div>
+        <div class="row-card"><div><strong>Niestosowny lub wulgarny nick</strong><span>Przy powtórzeniu sytuacji: ban 30d</span></div><span class="badge">Ban 1d (recydywa 30d)</span></div>
+        <div class="row-card"><div><strong>Niestosowne budowle i treści (nazizm, rasizm, faszyzm)</strong><span>Budowle, tabliczki, banery, skiny</span></div><span class="badge red">Ban 7d</span></div>
+        <div class="row-card"><div><strong>Reklamowanie innych serwerów, stron i usług</strong><span>IP, nazwy, linki zewnętrzne</span></div><span class="badge red">Ban 30d</span></div>
+        <div class="row-card"><div><strong>Oszustwo przy handlu / scam</strong><span>Niewywiązanie się z oficjalnej wymiany</span></div><span class="badge amber">Ban 3d–7d</span></div>
+        <div class="row-card"><div><strong>Wzbogacanie się własnością serwera (RMT)</strong><span>Sprzedaż itemów lub kont za prawdziwe pieniądze</span></div><span class="badge red">Ban do 365d</span></div>
+        <div class="row-card"><div><strong>Działanie na szkodę serwera</strong><span>Sabotaż, crashowanie, ataki</span></div><span class="badge red">Ban 1d–365d</span></div>
+        <div class="row-card"><div><strong>Przekroczenie limitu aut / lagowanie serwera</strong><span>Celowe budowanie lag-maszyn</span></div><span class="badge red">Usunięcie + Ban 7d</span></div>
+      </div>
+    </section>
 
-        <h2>3. Kultura, nicki i reklama</h2>
-        <div class="cards-stack">
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Nicki, gildie i budowle</strong>
-              <span>Zakaz wulgarnych, obraźliwych, rasistowskich oraz ekstremistycznych nazw, skinów i budowli.</span>
-            </div>
-            <span class="badge">Zmiana / Ban</span>
-          </div>
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Reklama zewnętrznych projektów</strong>
-              <span>Zakaz promowania innych serwerów Minecraft, sklepów i linków na chacie, /msg i tabliczkach.</span>
-            </div>
-            <span class="badge red">Ban 30d</span>
-          </div>
-        </div>
+    <!-- TARYFIKATOR DISCORD -->
+    <section id="page-kary-dc" class="page">
+      <div class="hero">
+        <div class="eyebrow">Taryfikator</div>
+        <h1><span class="grad">Taryfikator Kar — Discord</span></h1>
+        <p>Rozbudowany taryfikator kar za najczęstsze przewinienia na serwerze Discord Novarion.pl.</p>
+        <div class="hero-actions"><button class="btn-ghost" data-copy>🔗 Kopiuj link</button></div>
+      </div>
 
-        <div class="page-footer">
-          <button class="pager-btn" data-go="ogolne">← Zasady Ogólne</button>
-          <button class="pager-btn" data-go="dc">Dalej: Regulamin Discord →</button>
-        </div>
-      </section>
+      <h2>Kanały tekstowe i tickety</h2>
+      <div class="stack">
+        <div class="row-card"><div><strong>Spam, flood, wall of text</strong><span>Wiele wiadomości pod rząd lub długie bloki tekstu</span></div><span class="badge">Timeout 15m–1h</span></div>
+        <div class="row-card"><div><strong>Spam reakcjami / naklejkami / GIF-ami</strong><span>Zaśmiecanie czatu grafikami lub reakcjami</span></div><span class="badge">Warn / Timeout 30m</span></div>
+        <div class="row-card"><div><strong>Nieuzasadnione pingowanie graczy / administracji</strong><span>Oznaczanie ekipy bez powodu</span></div><span class="badge">Warn / Timeout 30m–2h</span></div>
+        <div class="row-card"><div><strong>Mass-ping (@everyone / @here)</strong><span>Próby masowego oznaczania serwera</span></div><span class="badge amber">Timeout 6h–1d</span></div>
+        <div class="row-card"><div><strong>Off-topic / zły kanał</strong><span>Pisanie nie na temat, ignorowanie upomnień</span></div><span class="badge cyan">Warn / Usunięcie</span></div>
+        <div class="row-card"><div><strong>Brak kultury / wulgaryzmy</strong><span>Przekleństwa w nadmiarze i agresywny ton</span></div><span class="badge amber">Timeout 30m–3h</span></div>
+        <div class="row-card"><div><strong>Obraza użytkowników</strong><span>Wyzywanie i poniżanie innych</span></div><span class="badge amber">Timeout 1h–1d</span></div>
+        <div class="row-card"><div><strong>Obraza administracji / serwera</strong><span>Ataki na ekipę lub sieć Novarion.pl</span></div><span class="badge red">Timeout 1d / Ban 7d</span></div>
+        <div class="row-card"><div><strong>Puste / żartobliwe tickety</strong><span>Tworzenie zgłoszeń bez powodu lub spam w tickecie</span></div><span class="badge">Zamknięcie + Timeout 6h</span></div>
+        <div class="row-card"><div><strong>Reklama na kanałach tekstowych</strong><span>Linki i zaproszenia do innych projektów</span></div><span class="badge red">Ban 30d</span></div>
+        <div class="row-card"><div><strong>Reklama w wiadomościach prywatnych (PV)</strong><span>Wysyłanie reklam do członków serwera</span></div><span class="badge red">Perm Ban</span></div>
+      </div>
 
-      <!-- DISCORD -->
-      <section id="page-dc" class="page">
-        <div class="hero">
-          <div class="hero-top">
-            <div>
-              <div class="eyebrow">Regulaminy</div>
-              <h1><span class="grad-text">Regulamin Discord</span></h1>
-            </div>
-            <button class="copy-btn" data-copy>🔗 Kopiuj link</button>
-          </div>
-          <p>Zasady porządkowe i bezpieczeństwa obowiązujące na wszystkich kanałach tekstowych, głosowych i w ticketach.</p>
-        </div>
+      <h2>Kanały głosowe (VC)</h2>
+      <div class="stack">
+        <div class="row-card"><div><strong>Soundboard / głośne audio / przestery</strong><span>Utrudnianie rozmów innym uczestnikom</span></div><span class="badge">Voice Mute 15m–2h</span></div>
+        <div class="row-card"><div><strong>Przeskakiwanie po kanałach (channel hop)</strong><span>Ciągłe wchodzenie i wychodzenie</span></div><span class="badge">Kick z VC / Timeout 1h</span></div>
+        <div class="row-card"><div><strong>Nagrywanie bez zgody uczestników</strong><span>Publikacja prywatnych rozmów</span></div><span class="badge red">Ban 7d–30d</span></div>
+        <div class="row-card"><div><strong>Krzyki / wyzwiska na VC</strong><span>Toksyczne zachowanie głosowe</span></div><span class="badge amber">Voice Mute 1h–6h</span></div>
+      </div>
 
-        <h2>1. Kultura i zachowanie</h2>
-        <div class="cards-stack">
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Wzajemny szacunek</strong>
-              <span>Zakaz nękania, mowy nienawiści, groźb, wyzywania i celowego prowokowania kłótni.</span>
-            </div>
-            <span class="badge amber">Timeout / Ban</span>
-          </div>
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Zakaz treści NSFW i drastycznych</strong>
-              <span>Zabronione są materiały erotyczne, gore, wulgarne memy przekraczające granice oraz treści nielegalne.</span>
-            </div>
-            <span class="badge red">Perm Ban</span>
-          </div>
-        </div>
+      <h2>Profil, treści i bezpieczeństwo</h2>
+      <div class="stack">
+        <div class="row-card"><div><strong>Niestosowny nick, avatar lub opis (bio)</strong><span>Treści wulgarne, NSFW lub podszywanie</span></div><span class="badge">Wymuszenie zmiany / Kick</span></div>
+        <div class="row-card"><div><strong>Podszywanie się pod ekipę / bota</strong><span>Kopiowanie nazwy lub roli administracji</span></div><span class="badge red">Ban 7d–30d</span></div>
+        <div class="row-card"><div><strong>Treści NSFW, gore lub nielegalne</strong><span>Grafiki, filmy, linki</span></div><span class="badge red">Perm Ban</span></div>
+        <div class="row-card"><div><strong>Scam, phishing, zhakowane konto</strong><span>Fałszywe Nitro, token grabbery, wirusy</span></div><span class="badge red">Ban + Weryfikacja</span></div>
+        <div class="row-card"><div><strong>Doxxing / udostępnianie danych / groźby</strong><span>Naruszanie prywatności lub zastraszanie</span></div><span class="badge red">Perm Ban</span></div>
+      </div>
+    </section>
 
-        <h2>2. Kanały tekstowe i głosowe</h2>
-        <div class="cards-stack">
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Porządek i temat kanałów</strong>
-              <span>Każdy kanał służy do określonych spraw — nie zaśmiecaj ogłoszeń, ticketów ani strefy pomocy.</span>
-            </div>
-            <span class="badge cyan">Warn / Timeout</span>
-          </div>
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Kultura na kanałach głosowych</strong>
-              <span>Zakaz puszczania głośnego audio/soundboardów, przesterów, krzyków i trollowania przy wejściach.</span>
-            </div>
-            <span class="badge">Voice Mute</span>
-          </div>
-        </div>
+    <!-- BACKUP & ODWOŁANIA -->
+    <section id="page-backup" class="page">
+      <div class="hero">
+        <div class="eyebrow">Wsparcie</div>
+        <h1><span class="grad">Zasady Backup &amp; Odwołania</span></h1>
+        <p>Kiedy przysługuje przywrócenie przedmiotów oraz jak poprawnie odwołać się od kary.</p>
+        <div class="hero-actions"><button class="btn-ghost" data-copy>🔗 Kopiuj link</button></div>
+      </div>
 
-        <h2>3. Bezpieczeństwo i prywatność</h2>
-        <div class="cards-stack">
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Linki, scam i phishing</strong>
-              <span>Zakaz wysyłania podejrzanych plików, skracaczy linków, ofert „darmowego Nitro” oraz token grabberów.</span>
-            </div>
-            <span class="badge red">Perm Ban</span>
-          </div>
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Doxxing i prywatne dane</strong>
-              <span>Publikowanie cudzych zdjęć, adresów, numerów telefonów lub danych osobowych kończy się natychmiastowym banem.</span>
-            </div>
-            <span class="badge red">Perm Ban</span>
-          </div>
-        </div>
+      <h2>Zasady Backup</h2>
+      <div class="callout warn"><span>⚠️</span><div>Backup <strong>nie przysługuje</strong> za straty z winy gracza (śmierć w lawie, wyrzucenie itemu, brak uwagi czy oszustwo przy nieoficjalnej wymianie).</div></div>
+      <div class="stack">
+        <div class="row-card"><div><strong>Awaria serwera / błąd techniczny</strong><span>Wymagane potwierdzenie w logach lub pełnym nagraniu.</span></div><span class="badge green">Możliwy</span></div>
+        <div class="row-card"><div><strong>Termin zgłoszenia</strong><span>Ticket należy założyć maksymalnie do 24 godzin od zdarzenia.</span></div><span class="badge cyan">Do 24h</span></div>
+        <div class="row-card"><div><strong>Próba wyłudzenia backupu</strong><span>Fałszywe screeny lub kłamstwa w zgłoszeniu.</span></div><span class="badge red">Ban 7d–30d</span></div>
+      </div>
 
-        <div class="page-footer">
-          <button class="pager-btn" data-go="mc">← Regulamin Minecraft</button>
-          <button class="pager-btn" data-go="backup">Dalej: Zasady Backup →</button>
-        </div>
-      </section>
+      <h2>Odwołania od kar</h2>
+      <div class="stack">
+        <div class="row-card"><div><strong>Sposób złożenia</strong><span>Otwórz ticket w kategorii odwołań z nickiem, datą i powodem kary.</span></div><span class="badge cyan">Ticket</span></div>
+        <div class="row-card"><div><strong>Termin</strong><span>Odwołania od blokad czasowych przyjmujemy do 7 dni od nadania kary.</span></div><span class="badge">7 dni</span></div>
+        <div class="row-card"><div><strong>Edycja dowodów</strong><span>Dowody nie mogą być przerabiane; można jedynie skrócić długość nagrania.</span></div><span class="badge amber">Zasada</span></div>
+      </div>
+    </section>
 
-      <!-- BACKUP -->
-      <section id="page-backup" class="page">
-        <div class="hero">
-          <div class="hero-top">
-            <div>
-              <div class="eyebrow">Regulaminy</div>
-              <h1><span class="grad-text">Zasady Backup</span></h1>
-            </div>
-            <button class="copy-btn" data-copy>🔗 Kopiuj link</button>
-          </div>
-          <p>Jasne zasady przywracania przedmiotów i postępu po błędach technicznych serwera.</p>
-        </div>
+    <!-- REKRUTACJA & MEDIA -->
+    <section id="page-team" class="page">
+      <div class="hero">
+        <div class="eyebrow">Społeczność</div>
+        <h1><span class="grad">Rekrutacja, Media &amp; Zaproszenia</span></h1>
+        <p>Najważniejsze zasady dołączania do administracji, rozliczeń twórców i nagród za zaproszenia.</p>
+        <div class="hero-actions"><button class="btn-ghost" data-copy>🔗 Kopiuj link</button></div>
+      </div>
 
-        <div class="callout warn">
-          <div class="callout-icon">⚠️</div>
-          <div>Backup <strong>nie przysługuje</strong> za straty z winy gracza (śmierć w lawie, wyrzucenie itemu, brak uwagi lub oszustwo przy nieoficjalnej wymianie).</div>
-        </div>
-
-        <div class="cards-stack">
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Awaria serwera lub bug</strong>
-              <span>Przywrócenie możliwe wyłącznie po potwierdzeniu zdarzenia w logach serwera lub pełnym nagraniu.</span>
-            </div>
-            <span class="badge green">Akceptowane</span>
-          </div>
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Termin zgłoszenia</strong>
-              <span>Ticket z prośbą o backup należy założyć maksymalnie do 24 godzin od wystąpienia zdarzenia.</span>
-            </div>
-            <span class="badge cyan">Do 24h</span>
-          </div>
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Fałszywe zgłoszenia</strong>
-              <span>Próba wyłudzenia przedmiotów podrobionymi dowodami kończy się blokadą konta.</span>
-            </div>
-            <span class="badge red">Ban 7d–30d</span>
-          </div>
-        </div>
-
-        <div class="page-footer">
-          <button class="pager-btn" data-go="dc">← Regulamin Discord</button>
-          <button class="pager-btn" data-go="kary-mc">Dalej: Taryfikator MC →</button>
-        </div>
-      </section>
-
-      <!-- TARYFIKATOR MC -->
-      <section id="page-kary-mc" class="page">
-        <div class="hero">
-          <div class="hero-top">
-            <div>
-              <div class="eyebrow">Taryfikatory</div>
-              <h1><span class="grad-text">Taryfikator Kar — Minecraft</span></h1>
-            </div>
-            <button class="copy-btn" data-copy>🔗 Kopiuj link</button>
-          </div>
-          <p>Standardowe wymiary kar na serwerze Minecraft. Przy recydywie kara jest wydłużana.</p>
-        </div>
-
-        <h2>Chat i komunikacja</h2>
-        <div class="cards-stack">
-          <div class="rule-card"><div class="rule-card-main"><strong>Spam / flood / caps lock</strong><span>Nadmierne zaśmiecanie chatu globalnego</span></div><span class="badge">Mute 15m–30m</span></div>
-          <div class="rule-card"><div class="rule-card-main"><strong>Spam na /helpop</strong><span>Nieuzasadnione lub powtarzające się wiadomości</span></div><span class="badge">Kick / Ban 5m–1h</span></div>
-          <div class="rule-card"><div class="rule-card-main"><strong>Brak kultury / wulgaryzmy</strong><span>Przekleństwa i toksyczne zachowanie</span></div><span class="badge amber">Mute 30m–1h</span></div>
-          <div class="rule-card"><div class="rule-card-main"><strong>Obraza graczy</strong><span>Wyzywanie lub nękanie innych na chacie</span></div><span class="badge amber">Mute 30m–2h</span></div>
-          <div class="rule-card"><div class="rule-card-main"><strong>Obraza administracji / serwera</strong><span>Atakowanie ekipy lub projektu</span></div><span class="badge red">Mute 1h–3d</span></div>
-          <div class="rule-card"><div class="rule-card-main"><strong>Fake msg / wprowadzanie w błąd</strong><span>Podszywanie się pod komunikaty</span></div><span class="badge">Mute 15m–30m</span></div>
-        </div>
-
-        <h2>Rozgrywka i bezpieczeństwo</h2>
-        <div class="cards-stack">
-          <div class="rule-card"><div class="rule-card-main"><strong>Cheaty / skrypty / niedozwolone mody</strong><span>Wykrycie lub przyznanie się podczas sprawdzania</span></div><span class="badge red">Ban 7d–30d</span></div>
-          <div class="rule-card"><div class="rule-card-main"><strong>Odmowa lub wyjście podczas SS</strong><span>Brak współpracy w trakcie kontroli</span></div><span class="badge red">Ban 30d</span></div>
-          <div class="rule-card"><div class="rule-card-main"><strong>Wykorzystywanie błędów gry</strong><span>Bug abusing, omijanie anty-AFK</span></div><span class="badge red">Ban 3d–14d</span></div>
-          <div class="rule-card"><div class="rule-card-main"><strong>Nabijanie statystyk na multikontach</strong><span>Ustawki i sztuczne farmienie</span></div><span class="badge amber">Ban 7d + reset</span></div>
-          <div class="rule-card"><div class="rule-card-main"><strong>Podszywanie się pod ekipę / YT</strong><span>Wprowadzanie graczy w błąd</span></div><span class="badge amber">Ban 3d–7d</span></div>
-          <div class="rule-card"><div class="rule-card-main"><strong>Reklama innych serwerów</strong><span>IP, nazwy, linki zewnętrzne</span></div><span class="badge red">Ban 30d / Perm</span></div>
-          <div class="rule-card"><div class="rule-card-main"><strong>Niestosowne nicki / gildie / budowle</strong><span>Wulgarne lub ekstremistyczne treści</span></div><span class="badge">Zmiana / Ban 1d–7d</span></div>
-          <div class="rule-card"><div class="rule-card-main"><strong>Działanie na szkodę serwera / RMT</strong><span>Sabotaż, ataki, handel za PLN</span></div><span class="badge red">Ban do 365d / Perm</span></div>
-        </div>
-
-        <div class="page-footer">
-          <button class="pager-btn" data-go="backup">← Zasady Backup</button>
-          <button class="pager-btn" data-go="kary-dc">Dalej: Taryfikator Discord →</button>
-        </div>
-      </section>
-
-      <!-- TARYFIKATOR DISCORD -->
-      <section id="page-kary-dc" class="page">
-        <div class="hero">
-          <div class="hero-top">
-            <div>
-              <div class="eyebrow">Taryfikatory</div>
-              <h1><span class="grad-text">Taryfikator Kar — Discord</span></h1>
-            </div>
-            <button class="copy-btn" data-copy>🔗 Kopiuj link</button>
-          </div>
-          <p>Najczęstsze przewinienia na serwerze Discord Novarion.pl wraz z orientacyjnymi karami.</p>
-        </div>
-
-        <h2>Kanały tekstowe i tickety</h2>
-        <div class="cards-stack">
-          <div class="rule-card"><div class="rule-card-main"><strong>Spam, flood, mass-emoji</strong><span>Zaśmiecanie kanałów dużą liczbą wiadomości</span></div><span class="badge">Timeout 15m–1h</span></div>
-          <div class="rule-card"><div class="rule-card-main"><strong>Nieuzasadnione pingowanie</strong><span>Ciągłe oznaczanie graczy lub administracji</span></div><span class="badge">Warn / Timeout 30m</span></div>
-          <div class="rule-card"><div class="rule-card-main"><strong>Off-topic / zły kanał</strong><span>Pisanie nie na temat lub w złej kategorii</span></div><span class="badge cyan">Warn / Usunięcie</span></div>
-          <div class="rule-card"><div class="rule-card-main"><strong>Brak kultury / wulgaryzmy</strong><span>Prowokacje, kłótnie i obrażanie</span></div><span class="badge amber">Timeout 30m–6h</span></div>
-          <div class="rule-card"><div class="rule-card-main"><strong>Spam w ticketach / żartobliwe zgłoszenia</strong><span>Tworzenie pustych ticketów i poganianie ekipy</span></div><span class="badge">Zamknięcie + 6h</span></div>
-          <div class="rule-card"><div class="rule-card-main"><strong>Reklama na kanałach / PV</strong><span>Wysyłanie zaproszeń na inne serwery</span></div><span class="badge red">Ban 30d / Perm</span></div>
-        </div>
-
-        <h2>Kanały głosowe</h2>
-        <div class="cards-stack">
-          <div class="rule-card"><div class="rule-card-main"><strong>Soundboard / przestery / hałas</strong><span>Utrudnianie rozmowy na VC</span></div><span class="badge">Voice Mute 15m–2h</span></div>
-          <div class="rule-card"><div class="rule-card-main"><strong>Trollowanie i skakanie po kanałach</strong><span>Ciągłe wchodzenie/wychodzenie, nagrywanie bez zgody</span></div><span class="badge amber">Kick / Timeout 1d</span></div>
-        </div>
-
-        <h2>Profil i bezpieczeństwo</h2>
-        <div class="cards-stack">
-          <div class="rule-card"><div class="rule-card-main"><strong>Niestosowny nick / avatar / opis</strong><span>Treści wulgarne, NSFW lub podszywanie się</span></div><span class="badge">Zmiana / Kick / Ban</span></div>
-          <div class="rule-card"><div class="rule-card-main"><strong>Treści NSFW / gore</strong><span>Publikacja nieodpowiednich grafik lub linków</span></div><span class="badge red">Perm Ban</span></div>
-          <div class="rule-card"><div class="rule-card-main"><strong>Doxxing / nękanie / groźby</strong><span>Udostępnianie danych osobowych lub zastraszanie</span></div><span class="badge red">Perm Ban</span></div>
-          <div class="rule-card"><div class="rule-card-main"><strong>Scam / phishing / zhakowane konto</strong><span>Linki do darmowego Nitro, wirusy</span></div><span class="badge red">Ban + Weryfikacja</span></div>
-        </div>
-
-        <div class="page-footer">
-          <button class="pager-btn" data-go="kary-mc">← Taryfikator MC</button>
-          <button class="pager-btn" data-go="mods">Dalej: Zakazane Modyfikacje →</button>
-        </div>
-      </section>
-
-      <!-- MODY -->
-      <section id="page-mods" class="page">
-        <div class="hero">
-          <div class="hero-top">
-            <div>
-              <div class="eyebrow">Informacje dodatkowe</div>
-              <h1><span class="grad-text">Zakazane Modyfikacje</span></h1>
-            </div>
-            <button class="copy-btn" data-copy>🔗 Kopiuj link</button>
-          </div>
-          <p>Lista kategorii modyfikacji oraz skryptów, które są zabronione podczas rozgrywki na Novarion.pl.</p>
-        </div>
-
-        <div class="callout err">
-          <div class="callout-icon">⛔</div>
-          <div>Każdy mod, klient lub resource pack dający nieuczciwą przewagę — nawet jeśli nie został wymieniony poniżej — jest zakazany.</div>
-        </div>
-
-        <div class="cards-stack">
-          <div class="num-card">
-            <div class="num-idx">1</div>
-            <div class="num-body">
-              <strong>Visualsy</strong>
-              <p>Ujawniają informacje ukryte w normalnej rozgrywce: X-Ray, ESP, tracery, podgląd skrzyń, graczy i ekwipunku.</p>
-            </div>
-          </div>
-          <div class="num-card">
-            <div class="num-idx">2</div>
-            <div class="num-body">
-              <strong>Movement</strong>
-              <p>Nienaturalne poruszanie się: Fly, Speed, NoFall, Phase, Step, BoatFly oraz anty-knockback.</p>
-            </div>
-          </div>
-          <div class="num-card">
-            <div class="num-idx">3</div>
-            <div class="num-body">
-              <strong>Combaty</strong>
-              <p>Przewaga w walce PvP: KillAura, Reach, TriggerBot, AutoTotem, AutoCrystal, hitboxy i makra klikania.</p>
-            </div>
-          </div>
-          <div class="num-card">
-            <div class="num-idx">4</div>
-            <div class="num-body">
-              <strong>Exploity i automatyzacje</strong>
-              <p>Nadużywanie błędów gry, pakiety crashujące, boty farmiące, duplikatory i skrypty omijające limity.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="page-footer">
-          <button class="pager-btn" data-go="kary-dc">← Taryfikator Discord</button>
-          <button class="pager-btn" data-go="team">Dalej: Rekrutacja &amp; Media →</button>
-        </div>
-      </section>
-
-      <!-- REKRUTACJA & MEDIA -->
-      <section id="page-team" class="page">
-        <div class="hero">
-          <div class="hero-top">
-            <div>
-              <div class="eyebrow">Informacje dodatkowe</div>
-              <h1><span class="grad-text">Rekrutacja, Media &amp; Zaproszenia</span></h1>
-            </div>
-            <button class="copy-btn" data-copy>🔗 Kopiuj link</button>
-          </div>
-          <p>Zasady dołączania do ekipy administracyjnej, rozliczeń twórców oraz nagród za zaproszenia.</p>
-        </div>
-
-        <h2>Rekrutacja</h2>
-        <div class="callout">
-          <div class="callout-icon">🎫</div>
-          <div>Zgłoszenia do administracji przyjmujemy wyłącznie poprzez <strong>tickety na Discordzie</strong> z wybraną kategorią rekrutacji.</div>
-        </div>
-
-        <h2>Ekipa medialna (vPLN)</h2>
-        <div class="cards-stack">
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Przelicznik wynagrodzeń</strong>
-              <span>Rozliczenia w walucie vPLN za materiały publikowane o sieci Novarion.pl.</span>
-            </div>
-            <span class="badge cyan">1 000 wyśw. = 1 vPLN</span>
-          </div>
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Autentyczność wyświetleń</strong>
-              <span>Nabijanie wyświetleń botami lub sztucznym ruchem skutkuje odrzuceniem rozliczenia.</span>
-            </div>
-            <span class="badge red">Weryfikacja</span>
-          </div>
-        </div>
-
-        <h2>Nagrody za zaproszenia</h2>
-        <div class="cards-stack">
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Rangi za zaproszenia</strong>
-              <span>Nagrody rangowe na całą sieć nadawane na 30 dni (w tym próg 15 zaproszeń na najwyższą rangę).</span>
-            </div>
-            <span class="badge green">30 dni</span>
-          </div>
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Zakaz fake invite</strong>
-              <span>Konta jednorazowe, boty i osoby opuszczające serwer nie są zaliczane.</span>
-            </div>
-            <span class="badge red">Anty-abuse</span>
-          </div>
-        </div>
-
-        <div class="page-footer">
-          <button class="pager-btn" data-go="mods">← Zakazane Modyfikacje</button>
-          <button class="pager-btn" data-go="odwolania">Dalej: Odwołania i Dowody →</button>
-        </div>
-      </section>
-
-      <!-- ODWOŁANIA -->
-      <section id="page-odwolania" class="page">
-        <div class="hero">
-          <div class="hero-top">
-            <div>
-              <div class="eyebrow">Informacje dodatkowe</div>
-              <h1><span class="grad-text">Odwołania i Dowody</span></h1>
-            </div>
-            <button class="copy-btn" data-copy>🔗 Kopiuj link</button>
-          </div>
-          <p>Jak poprawnie złożyć odwołanie od blokady oraz jakie wymagania muszą spełniać dowody.</p>
-        </div>
-
-        <div class="cards-stack">
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Jak się odwołać?</strong>
-              <span>Otwórz ticket w kategorii odwołań, podaj swój nick, datę oraz powód blokady.</span>
-            </div>
-            <span class="badge cyan">Ticket</span>
-          </div>
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Czas na odwołanie</strong>
-              <span>Odwołania od banów czasowych rozpatrujemy do 7 dni od momentu nałożenia kary.</span>
-            </div>
-            <span class="badge">7 dni</span>
-          </div>
-          <div class="rule-card">
-            <div class="rule-card-main">
-              <strong>Brak edycji dowodów</strong>
-              <span>Screeny i nagrania nie mogą być przerabiane. Dozwolone jest jedynie skrócenie długości klipu.</span>
-            </div>
-            <span class="badge amber">Ważne</span>
-          </div>
-        </div>
-
-        <div class="page-footer">
-          <button class="pager-btn" data-go="team">← Rekrutacja &amp; Media</button>
-          <button class="pager-btn" data-go="ogolne">Wróć na początek ↺</button>
-        </div>
-      </section>
-    </main>
-  </div>
+      <div class="stack">
+        <div class="row-card"><div><strong>Rekrutacja do administracji</strong><span>Zgłoszenia przyjmujemy wyłącznie poprzez tickety na Discordzie (kategoria rekrutacji).</span></div><span class="badge cyan">Otwarta</span></div>
+        <div class="row-card"><div><strong>Ekipa medialna (vPLN)</strong><span>Rozliczenia dla twórców za materiały o sieci Novarion.pl.</span></div><span class="badge green">1 000 wyśw. = 1 vPLN</span></div>
+        <div class="row-card"><div><strong>Sztuczne wyświetlenia</strong><span>Nabijanie zasięgów botami skutkuje odrzuceniem rozliczenia.</span></div><span class="badge red">Weryfikacja</span></div>
+        <div class="row-card"><div><strong>Nagrody za zaproszenia</strong><span>Rangi nadawane na 30 dni na całą sieć (w tym próg 15 zaproszeń na najwyższą rangę).</span></div><span class="badge">30 dni</span></div>
+        <div class="row-card"><div><strong>Fake invite</strong><span>Konta jednorazowe, boty i osoby opuszczające serwer są odliczane.</span></div><span class="badge red">Anty-abuse</span></div>
+      </div>
+    </section>
+  </main>
 
   <script>
-    const navButtons = document.querySelectorAll('.nav-btn');
+    const pills = document.querySelectorAll('.nav-pill');
     const pages = document.querySelectorAll('.page');
     const searchInput = document.getElementById('searchInput');
     const emptyState = document.getElementById('emptyState');
-    const sidebar = document.getElementById('sidebar');
-    const menuBtn = document.getElementById('menuBtn');
 
-    function showPage(pageKey, pushHash = true) {
+    function openPage(key, pushHash = true) {
       pages.forEach(p => {
-        const match = p.id === 'page-' + pageKey;
-        p.classList.toggle('active', match);
-        if (match) {
+        const active = p.id === 'page-' + key;
+        p.classList.toggle('active', active);
+        if (active) {
           p.style.animation = 'none';
           void p.offsetWidth;
           p.style.animation = '';
         }
       });
-
-      navButtons.forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.page === pageKey);
-      });
-
-      sidebar.classList.remove('open');
-      if (pushHash) history.replaceState(null, '', '#' + pageKey);
+      pills.forEach(b => b.classList.toggle('active', b.dataset.page === key));
+      if (pushHash) history.replaceState(null, '', '#' + key);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function resetSearch() {
+    function resetFilter() {
       emptyState.style.display = 'none';
-      pages.forEach(p => {
-        p.querySelectorAll('.rule-card, .num-card, .callout').forEach(el => {
-          el.style.display = '';
-        });
+      document.querySelectorAll('.row-card, .info-tile, .callout').forEach(el => {
+        el.style.display = '';
       });
     }
 
-    navButtons.forEach(btn => {
+    pills.forEach(btn => {
       btn.addEventListener('click', () => {
         searchInput.value = '';
-        resetSearch();
-        showPage(btn.dataset.page);
+        resetFilter();
+        openPage(btn.dataset.page);
       });
     });
 
     document.querySelectorAll('[data-go]').forEach(btn => {
       btn.addEventListener('click', () => {
         searchInput.value = '';
-        resetSearch();
-        showPage(btn.dataset.go);
+        resetFilter();
+        openPage(btn.dataset.go);
       });
     });
 
-    document.getElementById('brandHome').addEventListener('click', () => {
+    document.getElementById('goHome').addEventListener('click', () => {
       searchInput.value = '';
-      resetSearch();
-      showPage('ogolne');
+      resetFilter();
+      openPage('ogolne');
     });
 
     searchInput.addEventListener('input', () => {
       const q = searchInput.value.trim().toLowerCase();
       if (!q) {
-        resetSearch();
-        const active = document.querySelector('.nav-btn.active')?.dataset.page || 'ogolne';
-        showPage(active, false);
+        resetFilter();
+        const active = document.querySelector('.nav-pill.active')?.dataset.page || 'ogolne';
+        openPage(active, false);
         return;
       }
 
-      let found = 0;
+      let total = 0;
       pages.forEach(page => {
-        const items = [...page.querySelectorAll('.rule-card, .num-card, .callout')];
+        const items = [...page.querySelectorAll('.row-card, .info-tile, .callout')];
         let hits = 0;
         items.forEach(el => {
-          const ok = el.innerText.toLowerCase().includes(q);
-          el.style.display = ok ? '' : 'none';
-          if (ok) hits++;
+          const match = el.innerText.toLowerCase().includes(q);
+          el.style.display = match ? '' : 'none';
+          if (match) hits++;
         });
         page.classList.toggle('active', hits > 0);
-        found += hits;
+        total += hits;
       });
-
-      emptyState.style.display = found === 0 ? 'block' : 'none';
+      emptyState.style.display = total === 0 ? 'block' : 'none';
     });
 
-    document.addEventListener('keydown', (e) => {
+    document.addEventListener('keydown', e => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         searchInput.focus();
       }
-      if (e.key === 'Escape') {
-        sidebar.classList.remove('open');
-      }
-    });
-
-    menuBtn.addEventListener('click', () => {
-      sidebar.classList.toggle('open');
     });
 
     document.querySelectorAll('[data-copy]').forEach(btn => {
       btn.addEventListener('click', async () => {
-        const active = document.querySelector('.nav-btn.active')?.dataset.page || 'ogolne';
+        const active = document.querySelector('.nav-pill.active')?.dataset.page || 'ogolne';
         const url = `${location.origin}${location.pathname}#${active}`;
         try { await navigator.clipboard.writeText(url); } catch (_) {}
-        const old = btn.textContent;
+        const prev = btn.textContent;
         btn.textContent = '✅ Skopiowano!';
-        setTimeout(() => (btn.textContent = old), 1500);
+        setTimeout(() => (btn.textContent = prev), 1400);
       });
     });
 
-    // Open page from URL hash if present
-    const initialHash = location.hash.replace('#', '');
-    if (initialHash && document.getElementById('page-' + initialHash)) {
-      showPage(initialHash, false);
-    }
+    const hash = location.hash.replace('#', '');
+    if (hash && document.getElementById('page-' + hash)) openPage(hash, false);
   </script>
 </body>
 </html>
