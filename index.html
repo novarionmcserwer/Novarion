@@ -3,122 +3,282 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Regulamin — NOVARION.PL</title>
+  <title>Regulaminy — NOVARION.PL</title>
   <style>
     :root {
-      --bg: #090913;
-      --card: #121224;
-      --text: #eef0ff;
-      --muted: #9da3c7;
-      --violet: #7c3aed;
+      --bg: #0c0d14;
+      --sidebar: #11131d;
+      --panel: #151824;
+      --text: #e6e8f2;
+      --muted: #9aa0b8;
+      --line: rgba(255,255,255,0.08);
+      --accent: #7c3aed;
       --cyan: #22d3ee;
-      --border: rgba(124, 58, 237, 0.28);
+      --green-bg: rgba(34, 197, 94, 0.12);
+      --green-bd: rgba(34, 197, 94, 0.35);
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-bd: rgba(245, 158, 11, 0.35);
+      --red-bg: rgba(239, 68, 68, 0.12);
+      --red-bd: rgba(239, 68, 68, 0.35);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1b1138 0%, var(--bg) 55%);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr) 230px;
+      min-height: 100vh;
     }
-    .wrap { max-width: 900px; margin: 0 auto; padding: 36px 20px 72px; }
-    header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
-      align-items: center; padding-bottom: 24px; border-bottom: 1px solid var(--border);
+    aside.left {
+      background: var(--sidebar);
+      border-right: 1px solid var(--line);
+      padding: 20px 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
     }
-    .brand { font-size: 1.6rem; font-weight: 800; letter-spacing: 0.04em; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      padding: 6px 8px 18px;
+    }
     .brand span { color: var(--cyan); }
+    .nav-group { margin-bottom: 18px; }
+    .nav-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 0 10px 8px;
+      text-transform: uppercase;
+    }
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+    .nav-btn.active {
+      background: rgba(124, 58, 237, 0.16);
+      color: #fff;
+      font-weight: 600;
+    }
+    main {
+      padding: 28px 44px 80px;
+      max-width: 920px;
+    }
+    .topbar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
     .search {
-      width: 100%; max-width: 320px; padding: 10px 14px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
     }
-    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; }
-    .tab {
-      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); cursor: pointer; font-weight: 600;
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-weight: 700;
     }
-    .tab.active { background: linear-gradient(90deg, var(--violet), #0891b2); border-color: transparent; }
-    section {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 24px; margin-bottom: 18px;
+    h1 { margin: 6px 0 10px; font-size: 2rem; }
+    h2 { margin: 32px 0 14px; font-size: 1.25rem; }
+    .callout {
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      margin: 14px 0;
+      background: var(--panel);
     }
-    h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--cyan); }
-    ol { margin: 0; padding-left: 20px; }
-    li { margin-bottom: 8px; }
-    .note {
-      margin-top: 14px; padding: 12px 14px; border-left: 3px solid var(--violet);
-      background: rgba(124, 58, 237, 0.12); color: var(--muted); border-radius: 6px;
+    .callout.ok { background: var(--green-bg); border-color: var(--green-bd); }
+    .callout.warn { background: var(--amber-bg); border-color: var(--amber-bd); }
+    .callout.err { background: var(--red-bg); border-color: var(--red-bd); }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
     }
-    .hidden { display: none; }
+    .card-title { font-weight: 700; margin-bottom: 4px; }
+    ul.punish { list-style: none; padding: 0; margin: 0; }
+    ul.punish li {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+    }
+    ul.punish strong { color: var(--text); }
+    aside.right {
+      padding: 88px 18px 24px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    aside.right a {
+      display: block;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 5px 0;
+    }
+    aside.right a:hover { color: var(--cyan); }
+    .page { display: none; }
+    .page.active { display: block; }
+    @media (max-width: 980px) {
+      body { grid-template-columns: 1fr; }
+      aside.left, aside.right { position: static; height: auto; }
+      main { padding: 20px; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">NOVARION<span>.PL</span> — Regulamin</div>
-      <input id="search" class="search" type="search" placeholder="Szukaj punktu regulaminu..." />
-    </header>
+  <aside class="left">
+    <div class="brand">NOVARION<span>.PL</span></div>
 
-    <div class="tabs">
-      <button class="tab active" data-target="all">Wszystko</button>
-      <button class="tab" data-target="mc">Minecraft</button>
-      <button class="tab" data-target="dc">Discord</button>
-      <button class="tab" data-target="team">Rekrutacja &amp; Media</button>
+    <div class="nav-group">
+      <div class="nav-title">Regulaminy</div>
+      <button class="nav-btn active" data-page="ogolne">🛡️ Zasady Ogólne</button>
+      <button class="nav-btn" data-page="mc">📄 Regulamin Minecraft</button>
+      <button class="nav-btn" data-page="dc">🖥️ Regulamin Discord</button>
     </div>
 
-    <section data-cat="mc">
-      <h2>1. Serwer Minecraft</h2>
-      <ol>
-        <li>Zakaz używania wspomagaczy, cheatów, makr i modyfikacji dających przewagę (X-Ray, KillAura itp.).</li>
-        <li>Zakaz wykorzystywania błędów gry, duplikacji przedmiotów oraz omijania systemów anty-AFK.</li>
-        <li>Zakaz nękania innych graczy, obrażania oraz promowania zewnętrznych serwerów.</li>
-      </ol>
-      <div class="note">Nieznajomość regulaminu nie zwalnia z odpowiedzialności.</div>
+    <div class="nav-group">
+      <div class="nav-title">Taryfikatory</div>
+      <button class="nav-btn" data-page="kary-mc">⚔️ Taryfikator Kar — MC</button>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-title">Informacje dodatkowe</div>
+      <button class="nav-btn" data-page="mods">🚫 Zakazane Modyfikacje</button>
+      <button class="nav-btn" data-page="media">🎬 Współprace &amp; Media</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <input id="search" class="search" type="search" placeholder="Szukaj w regulaminie..." />
+    </div>
+
+    <section id="page-ogolne" class="page active">
+      <div class="eyebrow">Dokumentacja sieci</div>
+      <h1>Zasady Ogólne</h1>
+      <p>Ogólne zasady obowiązujące na wszystkich serwerach i kanałach <strong>NOVARION.PL</strong>.</p>
+      <div class="callout ok">
+        <strong>Korzystając z serwera lub Discorda, akceptujesz regulaminy i taryfikatory.</strong><br />
+        Naruszanie zasad zgłaszaj przez system ticketów.
+      </div>
+      <div class="callout warn">
+        Administracja ma prawo aktualizować regulamin w dowolnym momencie.
+      </div>
+      <div class="callout err">
+        <strong>Nieznajomość zasad nie zwalnia z odpowiedzialności.</strong> Wykorzystywanie luk w przepisach również podlega karze.
+      </div>
     </section>
 
-    <section data-cat="dc">
-      <h2>2. Discord</h2>
-      <ol>
-        <li>Szanuj pozostałych członków społeczności i administrację.</li>
-        <li>Zakaz spamu, floodu, wysyłania niebezpiecznych linków oraz treści NSFW.</li>
-        <li>Kanały tematyczne wykorzystuj zgodnie z ich przeznaczeniem.</li>
-      </ol>
+    <section id="page-mc" class="page">
+      <div class="eyebrow">Regulaminy</div>
+      <h1>Regulamin Minecraft</h1>
+      <div class="card"><div class="card-title">1. Fair play</div>Zakaz cheatów, makr, autoclickerów oraz modyfikacji dających przewagę.</div>
+      <div class="card"><div class="card-title">2. Błędy i duplikacje</div>Zakaz wykorzystywania bugów, duplikacji oraz obchodzenia anty-AFK.</div>
+      <div class="card"><div class="card-title">3. Reklama i kultura</div>Zakaz reklamowania innych serwerów oraz obrażania graczy.</div>
     </section>
 
-    <section data-cat="team">
-      <h2>3. Rekrutacja, Ekipa Medialna i Nagrody</h2>
-      <ol>
-        <li><strong>Administracja:</strong> zgłoszenia przyjmujemy wyłącznie przez tickety z wybraną kategorią rekrutacji.</li>
-        <li><strong>Ekipa medialna:</strong> rozliczenia w walucie vPLN według przelicznika 1 000 wyświetleń = 1 vPLN.</li>
-        <li><strong>Zaproszenia:</strong> rangi za zaproszenia (w tym próg 15 zaproszeń na najlepszą rangę) są nadawane na 30 dni na całą sieć.</li>
-      </ol>
+    <section id="page-dc" class="page">
+      <div class="eyebrow">Regulaminy</div>
+      <h1>Regulamin Discord</h1>
+      <div class="card"><div class="card-title">1. Kultura i szacunek</div>Zakaz nękania, mowy nienawiści oraz treści NSFW.</div>
+      <div class="card"><div class="card-title">2. Spam i linki</div>Zakaz floodu, pingowania bez powodu oraz podejrzanych linków.</div>
     </section>
-  </div>
+
+    <section id="page-kary-mc" class="page">
+      <div class="eyebrow">Taryfikatory</div>
+      <h1 id="kary-top">Taryfikator Kar — Minecraft</h1>
+      <div class="callout">Każda kara może zostać rozszerzona o blokadę IP według decyzji administracji.</div>
+      <ul class="punish">
+        <li><strong>Cheaty / niedozwolone modyfikacje</strong> → Ban 7d–30d</li>
+        <li><strong>Obraza administracji</strong> → Mute 30m–3d</li>
+        <li><strong>Obraza graczy / brak kultury</strong> → Mute 30m–1h</li>
+        <li><strong>Reklama innych serwerów</strong> → Ban 30d / perm</li>
+        <li><strong>Wykorzystywanie błędów</strong> → Ban 1d–7d + cofnięcie itemów</li>
+      </ul>
+    </section>
+
+    <section id="page-mods" class="page">
+      <div class="eyebrow">Informacje dodatkowe</div>
+      <h1>Zakazane Modyfikacje</h1>
+      <div class="callout err">Każdy mod dający nieuczciwą przewagę jest zakazany, nawet jeśli nie ma go na liście.</div>
+      <div class="card"><div class="card-title">1. Visualsy</div>X-Ray, esp, tracery, podgląd ukrytych informacji.</div>
+      <div class="card"><div class="card-title">2. Movement</div>Fly, speed, nofall, phase.</div>
+      <div class="card"><div class="card-title">3. Combat</div>KillAura, reach, auto-totem / automatyzacje PvP.</div>
+    </section>
+
+    <section id="page-media" class="page">
+      <div class="eyebrow">Informacje dodatkowe</div>
+      <h1>Współprace &amp; Media</h1>
+      <div class="card"><div class="card-title">Ekipa medialna</div>Rozliczenia w <strong>vPLN</strong>: 1 000 wyświetleń = 1 vPLN.</div>
+      <div class="card"><div class="card-title">Zaproszenia</div>Nagrody rangowe na serwerze (w tym próg 15 zaproszeń na najlepszą rangę), nadawane na 30 dni na całą sieć.</div>
+    </section>
+  </main>
+
+  <aside class="right">
+    <div class="nav-title">Na tej stronie</div>
+    <a href="#kary-top">Przegląd sekcji</a>
+  </aside>
 
   <script>
-    const tabs = document.querySelectorAll('.tab');
-    const sections = document.querySelectorAll('section');
+    const btns = document.querySelectorAll('.nav-btn');
+    const pages = document.querySelectorAll('.page');
     const search = document.getElementById('search');
-    let activeCat = 'all';
 
-    function filter() {
-      const q = search.value.trim().toLowerCase();
-      sections.forEach(sec => {
-        const catMatch = activeCat === 'all' || sec.dataset.cat === activeCat;
-        const textMatch = !q || sec.innerText.toLowerCase().includes(q);
-        sec.classList.toggle('hidden', !(catMatch && textMatch));
-      });
-    }
-
-    tabs.forEach(tab => tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      activeCat = tab.dataset.target;
-      filter();
+    btns.forEach(btn => btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const target = 'page-' + btn.dataset.page;
+      pages.forEach(p => p.classList.toggle('active', p.id === target));
+      search.value = '';
+      pages.forEach(p => p.querySelectorAll('.card, ul.punish li, .callout').forEach(el => el.style.display = ''));
     }));
 
-    search.addEventListener('input', filter);
+    search.addEventListener('input', () => {
+      const q = search.value.trim().toLowerCase();
+      pages.forEach(p => {
+        if (!q) return;
+        const items = [...p.querySelectorAll('.card, ul.punish li, .callout')];
+        let any = false;
+        items.forEach(el => {
+          const match = el.innerText.toLowerCase().includes(q);
+          el.style.display = match ? '' : 'none';
+          if (match) any = true;
+        });
+        p.classList.toggle('active', any);
+      });
+      if (!q) {
+        const activeBtn = document.querySelector('.nav-btn.active');
+        pages.forEach(p => p.classList.toggle('active', p.id === 'page-' + activeBtn.dataset.page));
+      }
+    });
   </script>
 </body>
 </html>
